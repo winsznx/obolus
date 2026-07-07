@@ -113,7 +113,7 @@ Sponsored mode uses the central server-side buyer wallet. This is the default ha
 
 Test wallet mode creates a disposable Arc Testnet wallet for a tester, helps them fund/deposit it, and uses that wallet for research payments. This is useful when reviewers want to see their own wallet pay.
 
-Neither mode is production custody.
+Neither mode is production custody. Creator withdrawals are also server-signed: the withdrawal endpoint signs with the server-side seller wallet key rather than each creator signing self-custodially. Production would move withdrawal signing to the creator's own browser wallet.
 
 ## Verification Story
 

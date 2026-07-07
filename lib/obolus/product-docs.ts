@@ -254,6 +254,7 @@ export const productDocSections: ProductDocSection[] = [
           "Never use mainnet private keys.",
           "Never commit `.env.local`.",
           "Do not treat browser test wallets as production custody.",
+          "Creator withdrawals are currently signed by a server-side seller key, not self-custodially; production would move withdrawal signing to the creator's own browser wallet.",
           "Do not claim an asset is creator-owned without opt-in or review.",
         ],
       },

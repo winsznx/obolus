@@ -22,6 +22,7 @@ Report issues that can cause:
 - `BUYER_PRIVATE_KEY`, `SELLER_PRIVATE_KEY`, generated source wallet keys, and Supabase service-role keys are server-side only.
 - Browser test wallets are disposable Arc Testnet wallets. They are for demos only and must never hold mainnet funds.
 - Sponsored research mode spends from the server-side buyer Gateway wallet, protected by rate limits and caps.
+- Creator withdrawals are currently signed by the server-side `SELLER_PRIVATE_KEY`, not self-custodially by each creator. This is a testnet convenience; production would move withdrawal signing to the creator's own browser wallet so no seller key is server-held.
 
 ## Payment Safety Rules
 
