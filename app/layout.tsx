@@ -18,18 +18,78 @@
 
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import { Suspense } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "sonner";
 import "./globals.css";
 
-const defaultUrl = process.env.VERCEL_URL
-  ? `https://${process.env.VERCEL_URL}`
-  : "http://localhost:3000";
+const configuredAppUrl = process.env.NEXT_PUBLIC_APP_URL;
+const isLocalAppUrl =
+  configuredAppUrl?.includes("localhost") ||
+  configuredAppUrl?.includes("127.0.0.1");
+
+const defaultUrl =
+  configuredAppUrl && !isLocalAppUrl
+    ? configuredAppUrl
+    : process.env.RAILWAY_PUBLIC_DOMAIN
+      ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}`
+      : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : process.env.NODE_ENV === "production"
+          ? "https://obolus-web-production.up.railway.app"
+          : "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "Arc Nanopayments Demo",
-  description: "Arc nanopayments demo application",
+  title: {
+    default: "Obolus — Verified context for AI agents",
+    template: "%s | Obolus",
+  },
+  description:
+    "AI agents buy fresh context, pay creators through x402 on Arc, and publish quote-verified receipts with Gateway proof.",
+  openGraph: {
+    title: "Obolus — Verified context for AI agents",
+    description:
+      "AI agents buy fresh context, pay creators through x402 on Arc, and publish quote-verified receipts with Gateway proof.",
+    url: defaultUrl,
+    siteName: "Obolus",
+    images: [
+      {
+        url: "/og-image.avif",
+        width: 1200,
+        height: 630,
+        type: "image/avif",
+        alt: "Obolus research payment receipt preview",
+      },
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Obolus research payment receipt preview",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Obolus — Verified context for AI agents",
+    description:
+      "AI agents buy fresh context, pay creators through x402 on Arc, and publish quote-verified receipts with Gateway proof.",
+    creator: "@obolusxyz",
+    site: "@obolusxyz",
+    images: [
+      {
+        url: "/og-image.avif",
+        alt: "Obolus research payment receipt preview",
+      },
+      {
+        url: "/og-image.png",
+        alt: "Obolus research payment receipt preview",
+      },
+    ],
+  },
 };
 
 const geistSans = Geist({
@@ -46,7 +106,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.className} antialiased`}>
-        <TooltipProvider>{children}</TooltipProvider>
+        <TooltipProvider>
+          <Suspense>{children}</Suspense>
+        </TooltipProvider>
         <Toaster richColors position="bottom-right" />
       </body>
     </html>

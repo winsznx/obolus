@@ -1,0 +1,413 @@
+.page {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #000000;
+  color: #ffffff;
+  font-family: Inter, "Space Grotesk", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  padding: 36px 24px 96px;
+}
+
+.hero,
+.section {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(420px, 1.1fr);
+  gap: 60px;
+  align-items: center;
+  min-height: 620px;
+}
+
+.heroCopy,
+.section {
+  display: flex;
+  flex-direction: column;
+}
+
+.heroCopy {
+  gap: 24px;
+}
+
+.section {
+  gap: 24px;
+  padding-top: 60px;
+}
+
+.eyebrow,
+.rowKicker,
+.shareKicker {
+  margin: 0;
+  color: #8052ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 760px;
+  margin: 0;
+  color: #ffffff;
+  font-size: 78px;
+  font-weight: 200;
+  letter-spacing: 0;
+  line-height: 0.9;
+  overflow-wrap: anywhere;
+}
+
+.heroMeta,
+.muted,
+.verificationNote {
+  margin: 0;
+  color: #bdbdbd;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.heroMeta span,
+.mono {
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.primaryStats,
+.statGrid {
+  display: grid;
+  gap: 15px;
+}
+
+.primaryStats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.primaryStats > div,
+.statGrid > div,
+.gatewayBalance,
+.gatewayStats > div,
+.sourceList article,
+.activityRow,
+.ledgerRow,
+.paymentLine {
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 24px;
+  background: #000000;
+  padding: 24px;
+}
+
+.primaryStats span,
+.statGrid > div > span,
+.gatewayStats span,
+.shareStats span {
+  display: block;
+  color: #9a9a9a;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.primaryStats strong,
+.statGrid > div > strong,
+.gatewayStats strong {
+  display: block;
+  margin-top: 6px;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+.primaryStats em {
+  display: block;
+  margin-top: 6px;
+  color: #bdbdbd;
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1.5;
+}
+
+.particleField {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 24px;
+}
+
+.particleField::before,
+.particleField::after {
+  position: absolute;
+  content: "";
+  border: 1px solid rgb(128 82 255 / 58%);
+  border-radius: 999px;
+}
+
+.particleField::before {
+  inset: 18% 12% 16% 18%;
+}
+
+.particleField::after {
+  inset: 31% 27% 28% 31%;
+  border-color: rgb(255 255 255 / 18%);
+}
+
+.particle {
+  position: absolute;
+  display: block;
+}
+
+.circle {
+  border-radius: 999px;
+}
+
+.diamond {
+  transform: rotate(45deg);
+}
+
+.square {
+  border-radius: 1px;
+}
+
+.triangle {
+  width: 0 !important;
+  height: 0 !important;
+  border-right: 4px solid transparent;
+  border-bottom: 7px solid #8052ff;
+  border-left: 4px solid transparent;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: #ffffff;
+  font-size: 48px;
+  font-weight: 200;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+.statGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.amount {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.amount strong {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+.amount span {
+  color: #bdbdbd;
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.sourceList,
+.activityList,
+.paymentList,
+.miniLedger {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.gatewayBalance {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(360px, 1fr);
+  gap: 24px;
+}
+
+.gatewayStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.gatewayStats > div {
+  padding: 18px;
+}
+
+.sourceList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rowTitle {
+  margin: 6px 0 0;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.shareCard {
+  width: min(760px, 100%);
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 24px;
+  background: #000000;
+  padding: 36px;
+}
+
+.shareCard h2 {
+  max-width: 680px;
+  margin: 18px 0 0;
+  color: #ffffff;
+  font-size: 48px;
+  font-weight: 200;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+.shareStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.shareStats span {
+  border: 1px solid rgb(255 184 41 / 74%);
+  border-radius: 24px;
+  padding: 9px 14px;
+  color: #ffffff;
+}
+
+.activityRow {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.activityHead,
+.ledgerRow,
+.paymentLine {
+  display: grid;
+  gap: 24px;
+}
+
+.activityHead {
+  grid-template-columns: minmax(0, 1fr) 180px;
+}
+
+.activityAmount {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.activityAmount a,
+.settlementCell a,
+.muted a {
+  color: #ffb829;
+  text-decoration: none;
+}
+
+.activityAmount a:hover,
+.settlementCell a:hover,
+.muted a:hover {
+  color: #ffffff;
+}
+
+.paymentLine,
+.ledgerRow {
+  grid-template-columns: minmax(0, 1fr) 180px minmax(240px, 0.72fr);
+  align-items: start;
+}
+
+.settlementCell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.statePill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  border: 1px solid #8052ff;
+  border-radius: 24px;
+  padding: 0 14px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.verificationNote {
+  max-width: 900px;
+}
+
+@media (max-width: 1040px) {
+  .hero,
+  .gatewayBalance,
+  .activityHead,
+  .ledgerRow,
+  .paymentLine {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .particleField {
+    min-height: 360px;
+  }
+
+  .statGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 24px 15px 60px;
+  }
+
+  .hero {
+    gap: 36px;
+  }
+
+  .hero h1,
+  .sectionTitle,
+  .shareCard h2 {
+    font-size: 36px;
+    line-height: 1.1;
+  }
+
+  .primaryStats,
+  .statGrid,
+  .gatewayStats,
+  .sourceList {
+    grid-template-columns: 1fr;
+  }
+
+  .shareCard {
+    padding: 24px;
+  }
+}

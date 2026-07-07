@@ -1,0 +1,98 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  max-width: min(1200px, 100%);
+  margin: 0 auto;
+  border-bottom: 1px solid rgb(255 255 255 / 14%);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mark {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #8052ff;
+  border-radius: 4px;
+  transform: rotate(45deg);
+}
+
+.centerLinks {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.centerLinks a {
+  color: #bdbdbd;
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.centerLinks a:hover {
+  color: #ffffff;
+}
+
+.rightActions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.secondaryLink {
+  color: #bdbdbd;
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.secondaryLink:hover {
+  color: #ffffff;
+}
+
+.launchApp {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  background: #8052ff;
+  color: #ffffff;
+  transition: opacity 0.2s ease;
+}
+
+.launchApp:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 900px) {
+  .centerLinks {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .secondaryLink {
+    display: none;
+  }
+  .nav {
+    padding: 16px;
+  }
+}
