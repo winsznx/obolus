@@ -452,6 +452,7 @@ export default function HomePage() {
         <div className={styles.footerLinks}>
           <Link href="/research">Research</Link>
           <Link href={receiptHref}>Receipt</Link>
+          <Link href="/demovideo">Demo video</Link>
           <Link href="/docs">Docs</Link>
           <a href="https://x.com/obolusxyz" target="_blank" rel="noreferrer">
             X @obolusxyz

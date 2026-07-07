@@ -15,6 +15,7 @@ Links:
 ## What Works Now
 
 - Public research front door at `/` and `/research`.
+- Public demo video page at `/demovideo`, driven by `OBOLUS_DEMO_VIDEO_URL`.
 - Live run trace: discovery, pay/skip reasons, tolls, synthesis, attribution, royalties, and receipt link.
 - Creator studio at `/studio` for testnet creator onboarding, wallet setup, context-asset registration, and URL ingestion.
 - Public receipts at `/receipt/[queryId]`.
@@ -160,6 +161,7 @@ Open:
 | `SELLER_ADDRESS` | Server only | Upstream demo seller wallet. Obolus sources use per-source creator wallets. |
 | `SELLER_PRIVATE_KEY` | Server only | Upstream demo seller key. Testnet only. |
 | `GROQ_API_KEY` | Server only | LLM calls through the OpenAI-compatible Groq API. |
+| `OBOLUS_DEMO_VIDEO_URL` | Server/public content | Optional YouTube URL embedded on `/demovideo`. |
 
 Do not commit `.env.local`.
 
