@@ -23,6 +23,15 @@
 # misc
 .DS_Store
 *.pem
+/*.png
+/.creator-*.png
+/.docs-*.png
+/.home-*.png
+/.landing-*.png
+/.receipt-*.png
+/.research-*.png
+/.studio-*.png
+/.ux-*.png
 
 # debug
 npm-debug.log*
