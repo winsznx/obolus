@@ -34,6 +34,7 @@ export interface GatewayBalances {
   gateway: {
     total: string;
     available: string;
+    pendingBatch: string;
     withdrawing: string;
     withdrawable: string;
   };
@@ -84,6 +85,10 @@ export function GatewayBalanceDialog({
           <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
             <div className="text-muted-foreground">Available</div>
             <div className="font-mono text-right">${balances.gateway.available}</div>
+            <div className="text-muted-foreground">Pending batch</div>
+            <div className="font-mono text-right">
+              ${balances.gateway.pendingBatch}
+            </div>
             <div className="text-muted-foreground">Total</div>
             <div className="font-mono text-right">${balances.gateway.total}</div>
             <div className="text-muted-foreground">Withdrawing</div>

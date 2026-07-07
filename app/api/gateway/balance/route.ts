@@ -16,8 +16,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { createPublicClient, http, formatUnits, erc20Abi } from "viem";
+import { atomsToUsdc, usdcToAtoms } from "@/lib/obolus/money";
 
 const GATEWAY_API = "https://gateway-api-testnet.circle.com/v1/balances";
 const ARC_TESTNET_DOMAIN = 26;
@@ -43,7 +44,10 @@ async function getWalletUsdcBalance(address: `0x${string}`): Promise<string> {
   }
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  void request;
+  await connection();
+
   const address = process.env.SELLER_ADDRESS;
   if (!address) {
     return NextResponse.json(
@@ -76,6 +80,7 @@ export async function GET() {
         gateway: {
           total: "0",
           available: "0",
+          pendingBatch: "0",
           withdrawing: "0",
           withdrawable: "0",
         },
@@ -91,20 +96,26 @@ export async function GET() {
     const raw = bal?.balance ?? "0";
     const withdrawingRaw = bal?.withdrawing ?? "0";
     const withdrawableRaw = bal?.withdrawable ?? "0";
+    const pendingBatchRaw = bal?.pendingBatch ?? "0";
 
-    const parse = (v: string) =>
-      v.includes(".") ? v : formatUnits(BigInt(v), 6);
+    const parseAtoms = (v: string) =>
+      v.includes(".") ? usdcToAtoms(v) : BigInt(v);
 
-    const available = parse(raw);
-    const withdrawing = parse(withdrawingRaw);
-    const withdrawable = parse(withdrawableRaw);
-    const total = (
-      parseFloat(available) + parseFloat(withdrawing)
-    ).toFixed(6);
+    const availableAtoms = parseAtoms(raw);
+    const withdrawingAtoms = parseAtoms(withdrawingRaw);
+    const withdrawableAtoms = parseAtoms(withdrawableRaw);
+    const pendingBatchAtoms = parseAtoms(pendingBatchRaw);
+    const totalAtoms = availableAtoms + withdrawingAtoms + pendingBatchAtoms;
 
     return NextResponse.json({
       wallet: { balance: walletBalance },
-      gateway: { total, available, withdrawing, withdrawable },
+      gateway: {
+        total: atomsToUsdc(totalAtoms),
+        available: atomsToUsdc(availableAtoms),
+        pendingBatch: atomsToUsdc(pendingBatchAtoms),
+        withdrawing: atomsToUsdc(withdrawingAtoms),
+        withdrawable: atomsToUsdc(withdrawableAtoms),
+      },
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -114,6 +125,7 @@ export async function GET() {
       gateway: {
         total: "0",
         available: "0",
+        pendingBatch: "0",
         withdrawing: "0",
         withdrawable: "0",
       },
