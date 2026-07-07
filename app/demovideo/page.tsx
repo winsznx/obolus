@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { SiteNav } from "@/components/obolus/site-nav";
 import styles from "./demovideo.module.css";
 
@@ -83,7 +84,8 @@ function getVideoConfig(): VideoConfig {
   };
 }
 
-export default function DemoVideoPage() {
+export default async function DemoVideoPage() {
+  await connection();
   const video = getVideoConfig();
 
   return (
