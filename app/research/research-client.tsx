@@ -313,6 +313,7 @@ export default function ResearchClient() {
   const [testWalletAddress, setTestWalletAddress] = useState("");
   const [testWalletBalance, setTestWalletBalance] = useState<TestWalletBalance | null>(null);
   const [depositing, setDepositing] = useState(false);
+  const [addressCopied, setAddressCopied] = useState(false);
   const [sources, setSources] = useState<DirectorySource[]>([]);
   const [events, setEvents] = useState<TraceEvent[]>([]);
   const [running, setRunning] = useState(false);
@@ -364,6 +365,18 @@ export default function ResearchClient() {
     setTestWalletPrivateKey(privateKey);
     setTestWalletAddress(account.address);
     setTestWalletBalance(null);
+    setAddressCopied(false);
+  }
+
+  async function copyTestWalletAddress() {
+    if (!testWalletAddress) return;
+    try {
+      await navigator.clipboard.writeText(testWalletAddress);
+      setAddressCopied(true);
+      window.setTimeout(() => setAddressCopied(false), 1500);
+    } catch {
+      setAddressCopied(false);
+    }
   }
 
   async function depositTestWallet() {
@@ -514,6 +527,11 @@ export default function ResearchClient() {
                       {testWalletAddress ? "Reset wallet" : "Generate wallet"}
                     </button>
                     {testWalletAddress ? (
+                      <button type="button" onClick={() => void copyTestWalletAddress()}>
+                        {addressCopied ? "Copied" : "Copy address"}
+                      </button>
+                    ) : null}
+                    {testWalletAddress ? (
                       <a
                         href="https://faucet.circle.com/"
                         target="_blank"
@@ -529,10 +547,15 @@ export default function ResearchClient() {
                     ) : null}
                   </div>
                   {testWalletAddress ? (
-                    <p>
-                      Wallet {shortAddress(testWalletAddress)} / Gateway{" "}
-                      {testWalletBalance?.credit_total_atoms ?? "0"} atoms credited.
-                    </p>
+                    <div className={styles.walletAddressBlock}>
+                      <span className={styles.walletAddressLabel}>
+                        Wallet address — paste into the faucet to claim Arc USDC
+                      </span>
+                      <code className={styles.walletAddress}>{testWalletAddress}</code>
+                      <span className={styles.walletMeta}>
+                        Gateway {testWalletBalance?.credit_total_atoms ?? "0"} atoms credited.
+                      </span>
+                    </div>
                   ) : null}
                 </div>
               )}

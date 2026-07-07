@@ -240,6 +240,38 @@
   color: #ffb829;
 }
 
+.walletAddressBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 24px;
+  padding: 16px 18px;
+}
+
+.walletAddressLabel {
+  color: #9a9a9a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.walletAddress {
+  overflow-wrap: anywhere;
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  user-select: all;
+}
+
+.walletMeta {
+  color: #bdbdbd;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .particleField {
   position: relative;
   min-height: 560px;

@@ -99,16 +99,18 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const key = clientKey(request);
-  const rate = checkRateLimit(key);
-  if (!rate.allowed) {
-    return NextResponse.json(
-      {
-        error: `Run limit reached: ${rate.limit} run per hour from this session/IP. Try again in ${rate.retry_after_seconds} seconds.`,
-        retry_after_seconds: rate.retry_after_seconds,
-      },
-      { status: 429 },
-    );
+  if (fundingMode === "sponsored") {
+    const key = clientKey(request);
+    const rate = checkRateLimit(key);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        {
+          error: `Run limit reached: ${rate.limit} run per hour from this session/IP. Try again in ${rate.retry_after_seconds} seconds.`,
+          retry_after_seconds: rate.retry_after_seconds,
+        },
+        { status: 429 },
+      );
+    }
   }
 
   const stream = new ReadableStream({
