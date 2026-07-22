@@ -4,7 +4,7 @@ import Link from "next/link";
 import styles from "./site-nav.module.css";
 
 type SiteNavProps = {
-  active?: "home" | "research" | "studio" | "docs" | "demo";
+  active?: "home" | "research" | "studio" | "docs" | "demo" | "stats";
   ctaHref?: string;
   ctaLabel?: string;
 };
@@ -14,6 +14,7 @@ const links = [
   { href: "/research", label: "Research", key: "research" },
   { href: "/studio", label: "Creators", key: "studio" },
   { href: "/demovideo", label: "Demo", key: "demo" },
+  { href: "/stats", label: "Stats", key: "stats" },
   { href: "/docs", label: "Docs", key: "docs" },
 ] as const;
 

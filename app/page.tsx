@@ -453,6 +453,7 @@ export default function HomePage() {
           <Link href="/research">Research</Link>
           <Link href={receiptHref}>Receipt</Link>
           <Link href="/demovideo">Demo video</Link>
+          <Link href="/stats">Stats</Link>
           <Link href="/docs">Docs</Link>
           <a href="https://x.com/obolusxyz" target="_blank" rel="noreferrer">
             X @obolusxyz
