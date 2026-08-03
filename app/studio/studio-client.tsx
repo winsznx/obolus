@@ -34,6 +34,12 @@ function shortAddress(address: string) {
   return `${address.slice(0, 6)}...${address.slice(-4)}`;
 }
 
+function normalizeUrl(value: string) {
+  const trimmed = value.trim();
+  if (!trimmed) return "";
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+}
+
 function creatorSubmissionMessage({
   wallet,
   displayName,
@@ -106,10 +112,12 @@ export default function StudioClient() {
 
     try {
       const nonce = crypto.randomUUID();
+      const normalizedSourceUrl = normalizeUrl(sourceUrl);
+      const normalizedWebsiteUrl = normalizeUrl(websiteUrl);
       const message = creatorSubmissionMessage({
         wallet,
         displayName,
-        sourceUrl,
+        sourceUrl: normalizedSourceUrl,
         priceAtoms,
         nonce,
       });
@@ -124,10 +132,10 @@ export default function StudioClient() {
         body: JSON.stringify({
           wallet,
           display_name: displayName,
-          website_url: websiteUrl,
+          website_url: normalizedWebsiteUrl,
           social_handle: socialHandle,
           bio,
-          source_url: sourceUrl,
+          source_url: normalizedSourceUrl,
           source_kind: sourceKind,
           price_atoms: priceAtoms,
           title,
